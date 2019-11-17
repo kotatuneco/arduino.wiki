@@ -49,3 +49,18 @@ Welcome to the arduino wiki!
     * setup()で、タスクのcreate。loop()は空。
       * スケジューラの実行はsetup()を抜けたときに実施されるようだ（コード上で明示されてない）
     * FreeRTOS 10.xのソース初めて見た。8/9と違和感なし
+    * タスク生成は、xTaskCreatePinnedToCore
+      * この引数にcoreを指定できる(マルチコア対応)
+
+### FreeRTOSのソースコード
+
+* 配置場所
+  * C:\Users\[user name]\Documents\Arduino\libraries\FreeRTOS
+* コードメモ
+  * FreeRTOSConfig.h
+    * configMAX_PRIORITIES => 4, 低め
+  * variantHooks.cpp
+    * コードのエントリポイント - void initVariant(void) __attribute__ ((OS_main));
+    * ここで、setup()とvTaskStartScheduler()がコールされる
+ 
+  
