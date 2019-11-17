@@ -38,5 +38,14 @@ Welcome to the arduino wiki!
     * ![esp32_001_sample](https://user-images.githubusercontent.com/13715724/69001503-fdcf9800-0922-11ea-8578-197b5cfac650.png)
 
 
+## esp32 - FreeRTOS関連
 
+### サンプルを動かす - 1
 
+* 下記を選択し、実施
+  * ![esp32_002_sample](https://user-images.githubusercontent.com/13715724/69002813-9ec94d80-0939-11ea-8acc-b025b4577484.png) 
+  * コードメモ
+    * タスク２つ（gpioのHIGH/LOWとアナログのread）
+    * setup()で、タスクのcreate。loop()は空。
+      * スケジューラの実行はsetup()を抜けたときに実施されるようだ（コード上で明示されてない）
+    * FreeRTOS 10.xのソース初めて見た。8/9と違和感なし
