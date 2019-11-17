@@ -63,4 +63,45 @@ Welcome to the arduino wiki!
     * コードのエントリポイント - void initVariant(void) __attribute__ ((OS_main));
     * ここで、setup()とvTaskStartScheduler()がコールされる
  
-  
+
+## esp32 - micro python関連
+
+### 環境を整える(hello worldまで)
+
+* esp32の接続を確認する
+  * デバイスマネージャー経由で、接続（COM?）を確認する
+  * 以下は、COM4に接続を例に記載する
+
+* esp用 - micropythonファームをダウンロードする
+  * https://micropython.org/download#esp32
+  * ↑よりダウンロードする
+  * はまりどころ
+    *  statble版ではつながらなかった
+    * 正確には、rloginで確認すると、エラーっぽいメッセージ（リブート繰り返す）が起こっていた
+    * 今回は、esp32-idf3-20191117-v1.11-580-g973f68780.binをダウンロードした
+
+* ホストのセットアップ 
+  * 参考サイト:https://wak-tech.com/archives/1008
+  * win10を使用
+  * anaconda - python3.6で環境をつくる
+  * pip経由で、esptoolをインストールする
+    * >pip install esptool
+  * いったん書かれているファームをeraceする
+    * >esptool --port COM4 erase_flash
+  * ファームを書き込む
+    * >esptool --chip esp32 --port COM4 write_flash -z 0x1000 esp32-idf3-20191117-v1.11-580-g973f68780.bin
+
+* rloginでつなぎ、hello world
+  * 以下の接続設定をつくる
+    * プロトコル : COM
+    * 設定：115200bps(それ以外はデフォルト)
+    * TCPポート : COM4
+  * 上記の設定で接続
+    * >>> print('hello world')
+    * hello world
+
+
+
+
+
+
