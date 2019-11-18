@@ -101,6 +101,95 @@ Welcome to the arduino wiki!
     * hello world
 
 
+## esp32 - Amazon FreeRTOS関連
+
+### AWS側の設定
+
+* IAM -> ユーザー を選択
+  * ->アクセス権限の追加
+  * ->既存のポリシーを直接アタッチ
+    * -->AmazonFreeRTOSFullAccess
+    * -->AWSIoTFullAccess
+  * を手順に従って追加する
+
+### ホストPCの開発環境セットアップ
+
+* おそらく↓の手順っぽい
+  * https://docs.espressif.com/projects/esp-idf/en/latest/get-started/windows-setup.html
+
+
+http://blog.akanumahiroaki.com/entry/2018/05/29/080000
+
+Using Python in C:\Users\kotat\AppData\Local\Programs\Python\Python37\
+Python 3.7.2
+Using Git in C:\Program Files\Git\cmd
+git version 2.21.0.windows.1
+IDF version does not include export.bat. Using the fallback version.
+IDF version does not include tools\tools.json. Using the fallback version.
+IDF version does not include tools\idf_tools.py. Using the fallback version.
+
+Setting IDF_PATH: C:\Users\kotat\Desktop\esp-idf
+
+Adding ESP-IDF tools to PATH...
+    C:\Users\kotat\.espressif\tools\xtensa-esp32-elf\1.22.0-80-g6c4433a5-5.2.0\xtensa-esp32-elf\bin
+    C:\Users\kotat\.espressif\tools\esp32ulp-elf\2.28.51.20170517\esp32ulp-elf-binutils\bin
+    C:\Users\kotat\.espressif\tools\cmake\3.13.4\bin
+    C:\Users\kotat\.espressif\tools\openocd-esp32\v0.10.0-esp32-20190313\openocd-esp32\bin
+    C:\Users\kotat\.espressif\tools\mconf\v4.6.0.0-idf-20190628\
+    C:\Users\kotat\.espressif\tools\ninja\1.9.0\
+    C:\Users\kotat\.espressif\tools\idf-exe\1.0.1\
+    C:\Users\kotat\.espressif\tools\ccache\3.7\
+    C:\Users\kotat\.espressif\python_env\idf3.3_py3.7_env\Scripts
+    C:\Users\kotat\Desktop\esp-idf\tools
+
+Checking if Python packages are up to date...
+Python requirements from C:\Users\kotat\Desktop\esp-idf\requirements.txt are satisfied.
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+
+C:\Users\kotat\Desktop\esp-idf>
+C:\Users\kotat\Desktop\esp-idf>
+C:\Users\kotat\Desktop\esp-idf>
+C:\Users\kotat\Desktop\esp-idf>
+C:\Users\kotat\Desktop\esp-idf>
+C:\Users\kotat\Desktop\esp-idf>
+C:\Users\kotat\Desktop\esp-idf>cmake
+Usage
+
+  cmake [options] <path-to-source>
+  cmake [options] <path-to-existing-build>
+  cmake [options] -S <path-to-source> -B <path-to-build>
+
+
+
+
+E:\md\esp32\aws_freertos\amazon-freertos\projects\espressif\esp32\make\aws_demos>cmake -DVENDOR=espressif -DBOARD=esp32_wrover_kit -DCOMPILER=xtensa-esp32 -S . -B build
+CMake Error: The source directory "E:/md/esp32/aws_freertos/amazon-freertos/projects/espressif/esp32/make/aws_demos" does not appear to contain CMakeLists.txt.
+Specify --help for usage, or press the help button on the CMake GUI.
+
+E:\md\esp32\aws_freertos\amazon-freertos\projects\espressif\esp32\make\aws_demos>cd E:\md\esp32\aws_freertos\amazon-freertos
+
+E:\md\esp32\aws_freertos\amazon-freertos>cmake -DVENDOR=espressif -DBOARD=esp32_wrover_kit -DCOMPILER=xtensa-esp32 -S . -B build
+-- Building for: NMake Makefiles
+-- The C compiler identification is GNU 5.2.0
+-- The CXX compi
+
+>>>>>>>
+
+
+E:\md\esp32\aws_freertos\amazon-freertos>cd build
+
+E:\md\esp32\aws_freertos\amazon-freertos\build>
+
+
+>>>>>>
+
+
+
 
 
 
